@@ -1,4 +1,5 @@
 import { Users, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const teamMembers = [
   {
@@ -91,13 +92,13 @@ const Team = () => {
                     <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-48 bg-white rounded-lg shadow-lg p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
                       <h3 className="font-semibold text-sm text-center">{member.name}</h3>
                       <p className="text-gray-600 text-xs text-center mb-2">{member.role}</p>
-                      <a
-                        href="/contact"
+                      <Link
+                        to="/contact"
                         className="flex items-center justify-center text-xs text-primary hover:text-primary-dark transition-colors"
                       >
                         <Mail className="h-3 w-3 mr-1" />
                         Contact
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -129,13 +130,13 @@ const Team = () => {
                   <div className="flex-grow">
                     <h3 className="font-semibold text-lg">{member.name}</h3>
                     <p className="text-gray-600 text-sm">{member.role}</p>
-                    <a
-                      href="/contact"
+                    <Link
+                      to="/contact"
                       className="flex items-center text-primary hover:text-primary-dark transition-colors mt-2 text-sm"
                     >
                       <Mail className="h-4 w-4 mr-1" />
                       Contact
-                    </a>
+                    </Link>
                   </div>
                 </div>
               ))}
