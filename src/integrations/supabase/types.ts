@@ -28,6 +28,7 @@ export type Database = {
           updated_at: string | null
           zones: string[]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description: string
@@ -68,6 +69,7 @@ export type Database = {
           public: string[]
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -99,6 +101,7 @@ export type Database = {
           logo: string
           nom: string
         }
+        ComputedFields: never
         Insert: {
           concours_id?: string | null
           id?: string
@@ -135,6 +138,7 @@ export type Database = {
           prenom: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
@@ -176,6 +180,7 @@ export type Database = {
           titre: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           date_debut: string
@@ -209,6 +214,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -238,6 +244,7 @@ export type Database = {
           prenom: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           fonction?: string | null
