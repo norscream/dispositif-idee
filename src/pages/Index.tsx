@@ -2,10 +2,10 @@
 import { lazy, Suspense } from "react";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/home/Hero";
+import Actions from "@/components/home/Actions";
+import News from "@/components/home/News";
 
 // Lazy load components that are not immediately visible
-const Actions = lazy(() => import("@/components/home/Actions"));
-const News = lazy(() => import("@/components/home/News"));
 const Team = lazy(() => import("@/components/home/Team"));
 const Resources = lazy(() => import("@/components/home/Resources"));
 const Formation = lazy(() => import("@/components/home/Formation"));
@@ -23,18 +23,14 @@ export default function Index() {
     <div className="min-h-screen bg-white">
       <Nav />
       <Hero />
-      <Suspense fallback={<LoadingFallback />}>
-        <Actions />
-      </Suspense>
+      <Actions />
       <Suspense fallback={<LoadingFallback />}>
         <Resources />
       </Suspense>
       <Suspense fallback={<LoadingFallback />}>
         <Formation />
       </Suspense>
-      <Suspense fallback={<LoadingFallback />}>
-        <News />
-      </Suspense>
+      <News />
       <Suspense fallback={<LoadingFallback />}>
         <Team />
       </Suspense>

@@ -36,6 +36,16 @@ html, body {
   font-family: 'Marianne', system-ui, -apple-system, sans-serif;
 }
 
+/* Leave the fixed navigation and a small gap above anchor targets. */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
 
 @layer base {
   :root {
@@ -48,7 +58,11 @@ html, body {
   }
 
   * {
-    @apply border-border scroll-smooth;
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
   }
 
   body {

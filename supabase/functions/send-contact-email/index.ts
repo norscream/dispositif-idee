@@ -1,11 +1,9 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { Resend } from "npm:resend@2.0.0"
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+import { assertEmailAccepted, getEmailConfig } from './email-config.ts'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-}
 
 // Simple in-memory rate limiting (per edge function instance)
 const requestCounts = new Map<string, { count: number; resetAt: number }>();
@@ -104,12 +102,6 @@ serve(async (req) => {
       );
     }
 
-    console.log('Received contact form data:', {
-      fullName: data.fullName,
-      email: data.email,
-      requestType: data.requestType,
-    });
-
     // Initialize Resend with the API key
     const resendApiKey = Deno.env.get('RESEND_API_KEY');
     if (!resendApiKey) {
@@ -118,8 +110,7 @@ serve(async (req) => {
     }
 
     const resend = new Resend(resendApiKey);
-    
-    console.log('Sending email to projet.idee@ac-lille.fr...');
+    const emailConfig = getEmailConfig((name) => Deno.env.get(name));
 
     // Construction du message HTML with escaped user inputs
     const emailHtml = `
@@ -136,14 +127,17 @@ serve(async (req) => {
     
     // Envoyer l'email à l'équipe IDÉE
     const result = await resend.emails.send({
-      from: 'IDÉE Contact <onboarding@resend.dev>',
-      to: ['projet.idee@ac-lille.fr'],
+      ...emailConfig,
       reply_to: data.email,
       subject: `[Contact IDÉE] ${escapeHtml(data.requestType)} - ${escapeHtml(data.fullName)}`,
       html: emailHtml
     });
 
-    console.log('Email sent successfully:', JSON.stringify(result));
+    if (result.error) {
+      console.error('Email provider rejected the request:', result.error);
+    }
+    assertEmailAccepted(result);
+    console.log('Email accepted by the provider.');
 
     return new Response(JSON.stringify({ success: true }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

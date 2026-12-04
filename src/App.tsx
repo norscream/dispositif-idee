@@ -40,7 +40,7 @@ function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [location]);
+  }, [location.pathname]);
 
   // Désactivation du comportement automatique de scroll vers le haut sur les clics de boutons
   // Ce code a été commenté pour éviter le défilement vers le haut lors de l'utilisation des carrousels

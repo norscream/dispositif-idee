@@ -31,17 +31,17 @@ export const ContactForm = () => {
     const loadingToast = toast.loading("Envoi du message en cours...");
     
     try {
-      console.log("Envoi des données:", data);
-      
       const { data: responseData, error } = await supabase.functions.invoke('send-contact-email', {
         body: data
       });
 
-      console.log("Réponse reçue:", responseData);
-
       if (error) {
         console.error("Erreur Supabase:", error);
         throw error;
+      }
+
+      if (responseData?.success !== true) {
+        throw new Error("Le message n'a pas été accepté.");
       }
       
       toast.dismiss(loadingToast);
