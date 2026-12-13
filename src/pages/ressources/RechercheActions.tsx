@@ -240,7 +240,7 @@ export default function RechercheActions() {
                       onChange={() => handleNiveauSelect(niveau)}
                       className="rounded border-gray-300 text-primary focus:ring-primary"
                     />
-                    <span className="text-sm">{niveau}</span>
+                    <span className="text-sm">{niveau === "Enseignant" ? "Équipe éducative" : niveau}</span>
                   </label>
                 ))}
               </div>
